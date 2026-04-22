@@ -1,4 +1,4 @@
-package WebBrowser.Uplizd.Test;
+package WebBrowser.UplizdPostSignUp.Test;
 
 import Core.ConfigReader;
 import com.microsoft.playwright.*;
@@ -14,7 +14,7 @@ public class BaseTest {
     @BeforeMethod
     public void setUp() {
         playwright = Playwright.create();
-        
+
         String browserName = ConfigReader.getProperty("browser");
         boolean isHeadless = Boolean.parseBoolean(ConfigReader.getProperty("headless"));
 
@@ -34,9 +34,13 @@ public class BaseTest {
 
     @AfterMethod
     public void tearDown() {
-        if (page != null) page.close();
-        if (context != null) context.close();
-        if (browser != null) browser.close();
-        if (playwright != null) playwright.close();
+        if (page != null)
+            page.close();
+        if (context != null)
+            context.close();
+        if (browser != null)
+            browser.close();
+        if (playwright != null)
+            playwright.close();
     }
 }
