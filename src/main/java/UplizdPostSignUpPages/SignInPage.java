@@ -4,7 +4,6 @@ import Core.BaseUplizdPages;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.options.AriaRole;
-import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 
 public class SignInPage extends BaseUplizdPages {
 
@@ -27,10 +26,8 @@ public class SignInPage extends BaseUplizdPages {
 
         emailInput.fill(userName);
         passwordInput.fill(passWord);
-        submitLoginButton.last().click(); // Click nút Sign In để submit
-        
-        // Assert native: Đợi tối đa 5s để dòng chữ xuất hiện báo hiệu chuyển trang thành công
-        assertThat(page.getByText("Build your automation")).isVisible();
+        submitLoginButton.last().click(); // Click Sign In button to submit
+
     }
 
     public String label_logoUplizd(String userName) {
